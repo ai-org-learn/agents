@@ -2,7 +2,12 @@
   "name": "agents",
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
   "features": { "ghcr.io/devcontainers/features/azure-cli:1": {} },
-  "postCreateCommand": "pip install uv && uv sync",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y graphviz && pip install uv && uv sync",
   "forwardPorts": [7860],
-  "customizations": { "vscode": { "extensions": ["ms-python.python", "ms-toolsai.jupyter"] } }
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-toolsai.jupyter"],
+      "settings": { "python.defaultInterpreterPath": "/workspaces/agents/.venv/bin/python" }
+    }
+  }
 }
